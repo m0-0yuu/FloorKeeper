@@ -1,5 +1,4 @@
-#chat .mesIDDisplay[data-floor-keeper] {font-size:0 !important}
-#chat .mesIDDisplay[data-floor-keeper]::after {content:attr(data-floor-keeper);font-size:var(--fk-size, 12px)}
+#chat .mesIDDisplay[data-floor-keeper] {-webkit-user-select:text;user-select:text}
 #floorKeeper input[type=number] {width:7em}
 #floorKeeper label,#floorKeeper output,#floorKeeper a {display:block;margin:.5em 0}
 #floorKeeper [hidden] {display:none !important}

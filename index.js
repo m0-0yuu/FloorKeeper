@@ -79,18 +79,24 @@ jQuery(async () => {
     const badge=el.querySelector('.mesIDDisplay');
     if (!badge) return;
     const ranges=rangesFor(ctx().chatMetadata);
-    if (!Array.isArray(ranges) || !ranges.length) {
-      badge.removeAttribute('data-floor-keeper');return;
-    }
     const id=Number(el.getAttribute('mesid'));
-    if (!badge.hasAttribute('data-floor-keeper')) badge.style.setProperty('--fk-size',getComputedStyle(badge).fontSize);
-    badge.dataset.floorKeeper='#'+displayFloor(id,ranges);
+    if (!Number.isSafeInteger(id) || id<0) return;
+    const mapped=Array.isArray(ranges) && ranges.length>0;
+    if (!mapped && !badge.hasAttribute('data-floor-keeper')) return;
+    const label='#'+(mapped ? displayFloor(id,ranges) : id);
+    badge.toggleAttribute('data-floor-keeper',mapped);
+    if (badge.textContent!==label) badge.textContent=label;
   }
   function refresh(){chat.querySelectorAll('.mes[mesid]').forEach(update);}
   new MutationObserver(records=>{
     const changed=new Set();
     for(const r of records){
       if(r.type==='attributes') changed.add(r.target);
+      const target=r.target.nodeType===1 ? r.target : r.target.parentElement;
+      if(target?.matches('.mesIDDisplay')) {
+        const message=target.closest('.mes[mesid]');
+        if(message) changed.add(message);
+      }
       for(const n of r.addedNodes){
         if(n.nodeType!==1) continue;
         if(n.matches('.mes[mesid]')) changed.add(n);
@@ -99,7 +105,7 @@ jQuery(async () => {
       }
     }
     changed.forEach(update);
-  }).observe(chat,{subtree:true,childList:true,attributes:true,attributeFilter:['mesid']});
+  }).observe(chat,{subtree:true,characterData:true,childList:true,attributes:true,attributeFilter:['mesid']});
   ctx().eventSource.on(ctx().eventTypes.CHAT_CHANGED,refresh);
   refresh();
 });
