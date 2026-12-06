@@ -3,15 +3,20 @@ import { getRequestHeaders } from '../../../../script.js';
 const workerURL = new URL('./worker.js',import.meta.url);
 jQuery(async () => {
   const ctx = () => SillyTavern.getContext();
-  const panel = document.createElement('details');
+  const panel = document.createElement('div');
   panel.id='floorKeeper';
-  panel.innerHTML = `<summary>聊天裁剪 · 保留楼号</summary>
+  panel.className='inline-drawer';
+  panel.innerHTML = `<div class="inline-drawer-toggle inline-drawer-header">
+    <b>聊天裁剪 · 保留楼号</b>
+    <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+  </div>
+  <div class="inline-drawer-content">
   <label>单人聊天备份或已有精简副本 <input type="file" accept=".jsonl"></label>
   <label>操作 <select><option value="trim">按显示楼号裁剪</option><option value="copy">仅保存已有副本</option></select></label>
   <label>删除起始显示楼号 <input type="number" min="0" value="1"></label>
   <label>删除结束显示楼号（含） <input type="number" min="0" value="20000"></label>
   <button type="button">读取并准备副本</button> <button type="button" hidden>取消</button>
-  <button type="button" hidden class="fk-save"></button><output aria-live="polite"></output><a hidden>下载精简聊天</a>`;
+  <button type="button" hidden class="fk-save"></button><output aria-live="polite"></output><a hidden>下载精简聊天</a></div>`;
   document.querySelector('#extensions_settings').append(panel);
   const [picker,first,last] = panel.querySelectorAll('input');
   const mode=panel.querySelector('select');
