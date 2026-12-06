@@ -15,8 +15,8 @@ jQuery(async () => {
   <label>操作 <select><option value="trim">按显示楼号裁剪</option><option value="copy">仅保存已有副本</option></select></label>
   <label>删除起始显示楼号 <input type="number" min="0" value="1"></label>
   <label>删除结束显示楼号（含） <input type="number" min="0" value="20000"></label>
-  <button type="button">读取并准备副本</button> <button type="button" hidden>取消</button>
-  <button type="button" hidden class="fk-save"></button><output aria-live="polite"></output><a hidden>下载精简聊天</a></div>`;
+  <button type="button" class="menu_button">读取并准备副本</button> <button type="button" class="menu_button" hidden>取消</button>
+  <button type="button" hidden class="menu_button fk-save"></button><output aria-live="polite"></output><a hidden>下载精简聊天</a></div>`;
   document.querySelector('#extensions_settings').append(panel);
   const [picker,first,last] = panel.querySelectorAll('input');
   const mode=panel.querySelector('select');

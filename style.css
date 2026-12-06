@@ -2,3 +2,13 @@
 #floorKeeper input[type=number] {width:7em}
 #floorKeeper label,#floorKeeper output,#floorKeeper a {display:block;margin:.5em 0}
 #floorKeeper [hidden] {display:none !important}
+#floorKeeper button.menu_button {
+    -webkit-appearance: none;
+    appearance: none;
+    width: fit-content;
+    max-width: 100%;
+    font: inherit;
+    color: var(--SmartThemeBodyColor, inherit);
+    background-color: var(--SmartThemeBlurTintColor, transparent);
+}
+#floorKeeper button.menu_button:disabled {opacity: .55}
